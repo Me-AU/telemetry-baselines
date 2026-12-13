@@ -1,8 +1,10 @@
 # Telemetry baselines
 
+I designed industrial analyses to check operating behavior and forecast the next reading. The distinction matters when deciding what an estimate can use.
+
 A forecast issued at 23:45 belongs beside the reading at midnight. An operating baseline at midnight can already use the load measured at midnight. Plotting the two at their issue times would compare different observations.
 
-I built this small, independent Python experiment to make the distinction visible. It generates four days of **fictional** electrical load and power, including deliberate timing defects, then scores three methods on the same 87 timestamps.
+I built this independent Python experiment to trace that decision from raw readings to the final score. It generates four days of **fictional** electrical load and power, including deliberate timing defects, then scores three methods on the same 87 timestamps.
 
 ![Held-out synthetic day showing raw repeated readings, gaps, the cleaned series, operating baseline and 15-minute forecast aligned to observation time.](results/holdout.svg)
 
