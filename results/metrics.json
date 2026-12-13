@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "seed": 731,
+  "raw_rows": 383,
+  "duplicate_rows": 7,
+  "grid_slots": 384,
+  "missing_slots": 8,
+  "training_targets": 271,
+  "test_start_utc": "2026-01-08T00:00:00+00:00",
+  "test_metrics": {
+    "operating": {
+      "horizon_minutes": 0,
+      "n": 87,
+      "mae_kw": 2.0722,
+      "rmse_kw": 2.5862
+    },
+    "forecast": {
+      "horizon_minutes": 15,
+      "n": 87,
+      "mae_kw": 1.1347,
+      "rmse_kw": 1.435
+    },
+    "persistence": {
+      "horizon_minutes": 15,
+      "n": 87,
+      "mae_kw": 1.6043,
+      "rmse_kw": 1.9235
+    }
+  }
+}
