@@ -1,10 +1,10 @@
 # Telemetry baselines
 
-I designed industrial analyses to check operating behavior and forecast the next reading. The distinction matters when deciding what an estimate can use.
+I worked on solar plant analytics from cleaning sensor feeds to choosing a model for expected power output. In the [original project](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I compared regression and tree-based methods and chose a random forest for the operating baseline. Forecasting future power raised a separate question. Which measurements would we actually have at prediction time?
 
 A forecast issued at 23:45 belongs beside the reading at midnight. An operating baseline at midnight can already use the load measured at midnight. Plotting the two at their issue times would compare different observations.
 
-I built this independent Python experiment to trace that decision from raw readings to the final score. It generates four days of **fictional** electrical load and power, including deliberate timing defects, then scores three methods on the same 87 timestamps.
+I built a separate Python experiment to trace that choice from [timestamp cleanup](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) to the final score. It generates four days of **fictional** electrical load and power, including deliberate timing defects, then scores three methods on the same 87 timestamps.
 
 ![Held-out synthetic day showing raw repeated readings, gaps, the cleaned series, operating baseline and 15-minute forecast aligned to observation time.](results/holdout.svg)
 
