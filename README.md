@@ -2,9 +2,9 @@
 
 <a name="telemetry-baselines"></a>
 
-In a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I used SCADA readings to model expected power under measured conditions. I prepared the sensor feeds, evaluated regression and tree-based approaches and chose a random forest for that operating baseline.
+For a [solar power plant](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I built a behavioral digital twin to estimate how much power healthy equipment should produce in the current weather. I cleaned the SCADA feeds, selected operating periods and compared models. A random forest gave the lowest mean absolute percentage error in that comparison.
 
-Forecasting raised a different question. What could the model know fifteen minutes before the reading arrived?
+Here I use simulated readings to test an important difference. An operating baseline can use the weather at noon. A forecast issued at 11:45 has to predict noon output with the information available then.
 
 **[Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md)
 
