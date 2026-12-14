@@ -1,6 +1,14 @@
-# Telemetry baselines
+# Industrial telemetry · operating baselines and forecasting
 
-I worked on solar plant analytics from cleaning sensor feeds to choosing a model for expected power output. In the [original project](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I compared regression and tree-based methods and chose a random forest for the operating baseline. Forecasting future power raised a separate question. Which measurements would we actually have at prediction time?
+<a name="telemetry-baselines"></a>
+
+In a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I used SCADA readings to model expected power under measured conditions. I prepared the sensor feeds, evaluated regression and tree-based approaches and chose a random forest for that operating baseline.
+
+Forecasting raised a different question. What could the model know fifteen minutes before the reading arrived?
+
+**[Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md)
+
+[![Python tests](https://github.com/Me-AU/telemetry-baselines/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/telemetry-baselines/actions/workflows/tests.yml)
 
 A forecast issued at 23:45 belongs beside the reading at midnight. An operating baseline at midnight can already use the load measured at midnight. Plotting the two at their issue times would compare different observations.
 
