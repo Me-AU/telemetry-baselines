@@ -2,7 +2,7 @@
 
 <a name="telemetry-baselines"></a>
 
-When a solar plant produces less power, how much of the drop would we expect from the change in sunlight? I built a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate healthy output under the weather conditions measured at the plant.
+For a solar plant operator, a cloudy afternoon and an underperforming inverter may both show up as a drop in power. I built a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate how much electricity healthy equipment would produce in the weather measured at the plant.
 
 I cleaned the SCADA feeds and selected healthy operating periods for training. Including sustained underperformance in the reference data could teach the model to expect the shortfall. Irradiance measured in the plane of the panels was the strongest input. Of the five approaches I compared, a random forest gave the lowest mean absolute percentage error and a competitive mean absolute error.
 
