@@ -2,17 +2,21 @@
 
 <a name="telemetry-baselines"></a>
 
-For a [solar power plant](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md), I built a behavioral digital twin to estimate how much power healthy equipment should produce in the current weather. I cleaned the SCADA feeds, selected operating periods and compared models. A random forest gave the lowest mean absolute percentage error in that comparison.
+When a solar plant produces less power, how much of the drop would we expect from the change in sunlight? I built a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate healthy output under the weather conditions measured at the plant.
 
-Here I use simulated readings to test an important difference. An operating baseline can use the weather at noon. A forecast issued at 11:45 has to predict noon output with the information available then.
+I cleaned the SCADA feeds and selected healthy operating periods for training. Including sustained underperformance in the reference data could teach the model to expect the shortfall. Irradiance measured in the plane of the panels was the strongest input. Of the five approaches I compared, a random forest gave the lowest mean absolute percentage error and a competitive mean absolute error.
 
-**[Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md)
+The difference between measured and expected power tells an engineer where to investigate. Identifying the cause still requires evidence about the equipment.
+
+**[Read the model selection story](https://me-au.github.io/engineering-case-studies/story-solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) · [Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)
 
 [![Python tests](https://github.com/Me-AU/telemetry-baselines/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/telemetry-baselines/actions/workflows/tests.yml)
 
+## A separate forecasting experiment
+
 A forecast issued at 23:45 belongs beside the reading at midnight. An operating baseline at midnight can already use the load measured at midnight. Plotting the two at their issue times would compare different observations.
 
-I built a separate Python experiment to trace that choice from [timestamp cleanup](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) to the final score. It generates four days of **fictional** electrical load and power, including deliberate timing defects, then scores three methods on the same 87 timestamps.
+I built this Python experiment to trace that choice from [timestamp cleanup](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) to the final score. It generates four days of **fictional electrical load and power** with deliberate timing defects. Two linear models and a persistence forecast share 87 evaluation timestamps. All results below come from this simulation.
 
 ![Held-out synthetic day showing raw repeated readings, gaps, the cleaned series, operating baseline and 15-minute forecast aligned to observation time.](results/holdout.svg)
 
