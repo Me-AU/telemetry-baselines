@@ -2,7 +2,7 @@
 
 <a name="telemetry-baselines"></a>
 
-For a solar plant operator, a cloudy afternoon and an underperforming inverter may both show up as a drop in power. I built a [solar PV behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate how much electricity healthy equipment would produce in the weather measured at the plant.
+A solar plant operator sees power drop. How much of the shortfall can the weather explain? I built a [behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate healthy output under the conditions measured at the plant. Comparing that reference with measured power gives the operator a reason to investigate a persistent gap.
 
 I cleaned the SCADA feeds and selected healthy operating periods for training. Including sustained underperformance in the reference data could teach the model to expect the shortfall. Irradiance measured in the plane of the panels was the strongest input. Of the five approaches I compared, a random forest gave the lowest mean absolute percentage error and a competitive mean absolute error.
 
