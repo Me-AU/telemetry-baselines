@@ -2,11 +2,11 @@
 
 <a name="telemetry-baselines"></a>
 
-A solar plant operator sees power drop. How much of the shortfall can the weather explain? I built a [behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate healthy output under the conditions measured at the plant. Comparing that reference with measured power gives the operator a reason to investigate a persistent gap.
+If a solar plant underperforms for weeks, a model trained on those weeks can learn to expect the shortfall. I built a [behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate what healthy equipment would produce in the same weather.
 
-I cleaned the SCADA feeds and selected healthy operating periods for training. Including sustained underperformance in the reference data could teach the model to expect the shortfall. Irradiance measured in the plane of the panels was the strongest input. Of the five approaches I compared, a random forest gave the lowest mean absolute percentage error and a competitive mean absolute error.
+I cleaned the SCADA feeds, selected periods of healthy operation and compared five models. Irradiance measured in the plane of the panels was the strongest input. A **random forest** gave the lowest mean absolute percentage error and remained competitive on mean absolute error.
 
-The difference between measured and expected power tells an engineer where to investigate. Identifying the cause still requires evidence about the equipment.
+A persistent gap between expected and measured output gives an operator a reason to inspect the plant. Diagnosing the fault still requires equipment evidence.
 
 **[Read the model selection story](https://me-au.github.io/engineering-case-studies/story-solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) · [Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)
 
