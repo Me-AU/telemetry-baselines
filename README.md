@@ -2,11 +2,11 @@
 
 <a name="telemetry-baselines"></a>
 
-If a solar plant underperforms for weeks, a model trained on those weeks can learn to expect the shortfall. I built a [behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) to estimate what healthy equipment would produce in the same weather.
+Cloud cover and a struggling inverter can produce similar drops in solar power. I built a [behavioral digital twin](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-signal-modeling.md) so operators could compare measured production with what a healthy plant would generate in the same weather. A persistent gap warrants inspection. It cannot identify a fault by itself.
 
-I cleaned the SCADA feeds, selected periods of healthy operation and compared five models. Irradiance measured in the plane of the panels was the strongest input. A **random forest** gave the lowest mean absolute percentage error and remained competitive on mean absolute error.
+Weeks of poor performance can teach a model to expect too little power. I cleaned the SCADA feeds, selected healthy operating periods and compared five models. Irradiance in the plane of the panels was the strongest input. A **random forest** gave the lowest mean absolute percentage error and remained competitive on mean absolute error.
 
-A persistent gap between expected and measured output gives an operator a reason to inspect the plant. Diagnosing the fault still requires equipment evidence.
+In the separate experiment below, I generated readings to test when each measurement becomes available. An operator explaining output now has access to data a forecaster lacked 15 minutes ago.
 
 **[Read the model selection story](https://me-au.github.io/engineering-case-studies/story-solar.html)** · [Follow the data preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/industrial-telemetry.md) · [Explore the simulated day](https://me-au.github.io/engineering-case-studies/solar.html)
 
